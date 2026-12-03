@@ -1,0 +1,1 @@
+{"id":"WH-1","event_type":"PAYMENT.CAPTURE.COMPLETED","resource_type":"capture","summary":"Payment completed","create_time":"2026-12-02T10:00:00Z","resource":{"id":"CAP-1","status":"COMPLETED"}}

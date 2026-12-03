@@ -1,0 +1,62 @@
+[package]
+name = "laravel-paypal-rest"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+authors = ["Özkan Özcan"]
+description = "OzSuite: PayPal REST API client for Laravel Rust (orders, payments, subscriptions, invoices, payouts, disputes, webhooks), counterpart of srmklive/paypal"
+repository = "https://github.com/ozkanozcan/laravel-paypal-rest-rust"
+documentation = "https://docs.rs/laravel-paypal-rest"
+readme = "README.md"
+keywords = ["laravel", "paypal", "payments", "ozsuite"]
+categories = ["api-bindings", "web-programming"]
+include = [
+    "src/**",
+    "examples/**",
+    "tests/**",
+    "Cargo.toml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+]
+
+[lib]
+name = "laravel_paypal_rest"
+
+[features]
+default = ["laravel", "local-verify"]
+# The Laravel Rust integration: config section, service provider and the webhook handler.
+laravel = ["dep:laravel-rust"]
+# Verify webhook signatures locally (CRC32 + RSA-SHA256 against PayPal's certificate).
+local-verify = ["dep:rustls-webpki", "dep:rustls-pki-types", "dep:crc32fast"]
+
+[dependencies]
+laravel-rust = { version = "0.1.4", default-features = false, optional = true }
+# Same HTTP and TLS stack as laravel-rust, so applications compile one copy of each.
+reqwest = { version = "0.13", default-features = false, features = ["json", "multipart", "rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+rustls-webpki = { version = "0.103", default-features = false, features = ["ring", "std"], optional = true }
+rustls-pki-types = { version = "1", features = ["std"], optional = true }
+crc32fast = { version = "1", optional = true }
+base64 = "0.22"
+jiff = "1"
+rust_decimal = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["time", "sync", "fs"] }
+tracing = "0.1"
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+wiremock = "0.6"
+
+[[example]]
+name = "checkout"
+
+[[example]]
+name = "laravel_webhook"
+required-features = ["laravel"]
