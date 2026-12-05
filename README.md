@@ -10,7 +10,7 @@ Raza Mehdi and maintained by [Blendbyte](https://www.blendbyte.com). Method name
 snake_case (`createOrder()` is `create_order()`), and the configuration reads the same `PAYPAL_*` variables. The crate
 is called `laravel-paypal-rest` because `laravel-paypal` is taken on crates.io.
 
-> **Beta notice.** Laravel Rust (`laravel-rust` 0.1.x) is in beta and its API may change before 1.0. All framework
+> **Beta notice.** Laravel Rust (`laravel-rust` 0.1.x and 0.2.x) is in beta and its API may change before 1.0. All framework
 > code in this crate lives in the `integration` module behind the `laravel` feature, so a framework change only
 > touches that layer. The PayPal client does not depend on the framework.
 

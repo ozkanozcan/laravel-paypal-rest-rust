@@ -1,6 +1,6 @@
 [package]
 name = "laravel-paypal-rest"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT"
@@ -33,7 +33,7 @@ laravel = ["dep:laravel-rust"]
 local-verify = ["dep:rustls-webpki", "dep:rustls-pki-types", "dep:crc32fast"]
 
 [dependencies]
-laravel-rust = { version = "0.1.4", default-features = false, optional = true }
+laravel-rust = { version = ">=0.1.4, <0.3", default-features = false, optional = true }
 # Same HTTP and TLS stack as laravel-rust, so applications compile one copy of each.
 reqwest = { version = "0.13", default-features = false, features = ["json", "multipart", "rustls-no-provider"] }
 rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
